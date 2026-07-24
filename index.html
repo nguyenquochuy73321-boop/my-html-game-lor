@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giả Lập Điện Thoại OS Full Chức Năng & Casino</title>
+    <title>Giả Lập Điện Thoại OS Full Chức Năng & Casino VIP</title>
     <style>
         * {
             box-sizing: border-box;
@@ -297,7 +297,7 @@
             font-size: 30px;
         }
 
-        /* BACCARAT CARD STYLE */
+        /* CARD STYLE FOR BACCARAT & DRAGON TIGER */
         .card-box {
             width: 50px;
             height: 70px;
@@ -311,6 +311,32 @@
             font-size: 16px;
             font-weight: bold;
             box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        /* WHEEL OF FORTUNE */
+        .wheel-display {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 6px solid #f59e0b;
+            background: radial-gradient(circle, #3b82f6, #1d4ed8);
+            margin: 10px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.6);
+        }
+
+        .spin-anim {
+            animation: spinWheel 0.15s linear infinite;
+        }
+
+        @keyframes spinWheel {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         /* NGÂN HÀNG */
@@ -421,7 +447,7 @@
         <!-- 1. MÀN HÌNH CHÍNH -->
         <div id="view-home" class="view active">
             <h2 style="font-size: 18px; margin-bottom: 2px;">Màn Hình Chính</h2>
-            <p style="font-size: 11px; color: #94a3b8;">Sòng Bạc Online & Ngân Hàng Game</p>
+            <p style="font-size: 11px; color: #94a3b8;">Sòng Bạc Online VIP & Ngân Hàng Game</p>
 
             <!-- NÚT NHẬN 100K FREE HẰNG NGÀY -->
             <div style="background: linear-gradient(135deg, #f59e0b, #d97706); padding: 12px; border-radius: 14px; margin-top: 10px; text-align: center;">
@@ -446,7 +472,6 @@
                     <div class="app-name">Quay Hũ</div>
                 </div>
 
-                <!-- DỊCH VỤ GAME CÁ CƯỢC MỚI -->
                 <div class="app-icon" onclick="openApp('game-xocdia')">
                     <div class="icon-box" style="background: linear-gradient(135deg, #0284c7, #0369a1);">🪙</div>
                     <div class="app-name">Xóc Đĩa</div>
@@ -455,6 +480,16 @@
                 <div class="app-icon" onclick="openApp('game-baccarat')">
                     <div class="icon-box" style="background: linear-gradient(135deg, #059669, #047857);">🎴</div>
                     <div class="app-name">Baccarat</div>
+                </div>
+
+                <div class="app-icon" onclick="openApp('game-rongho')">
+                    <div class="icon-box" style="background: linear-gradient(135deg, #b91c1c, #854d0e);">🐉</div>
+                    <div class="app-name">Rồng Hổ</div>
+                </div>
+
+                <div class="app-icon" onclick="openApp('game-wheel')">
+                    <div class="icon-box" style="background: linear-gradient(135deg, #eab308, #ca8a04);">🎡</div>
+                    <div class="app-name">Lucky Wheel</div>
                 </div>
 
                 <div class="app-icon" onclick="openApp('bank')">
@@ -477,19 +512,19 @@
                 <div style="font-size: 20px; font-weight: bold; color: #10b981;" class="val-game-balance">0 Đ</div>
             </div>
 
-            <div class="dice-container">
+            <div class="dice-container" id="tx-dice-group">
                 <div class="dice" id="tx-d1">⚀</div>
                 <div class="dice" id="tx-d2">⚀</div>
                 <div class="dice" id="tx-d3">⚀</div>
             </div>
 
             <div class="bet-group">
-                <button class="btn-bet btn-xiu" onclick="selectTxChoice('XIU')">XỈU (3-10)</button>
-                <button class="btn-bet btn-tai" onclick="selectTxChoice('TAI')">TÀI (11-18)</button>
+                <button class="btn-bet btn-xiu" id="btn-tx-xiu" onclick="selectTxChoice('XIU')">XỈU (3-10)</button>
+                <button class="btn-bet btn-tai" id="btn-tx-tai" onclick="selectTxChoice('TAI')">TÀI (11-18)</button>
             </div>
 
             <input type="number" id="tx-bet-input" placeholder="Số tiền cược" value="10000">
-            <button class="btn-primary" id="btn-play-tx" onclick="playTx()">XÓC ĐĨA</button>
+            <button class="btn-primary" id="btn-play-tx" onclick="playTx()">LẮC XÚC XẮC</button>
 
             <div id="tx-result" style="text-align: center; margin: 6px 0; font-weight: bold; min-height: 18px; font-size: 12px;"></div>
 
@@ -515,7 +550,7 @@
                 <div style="font-size: 20px; font-weight: bold; color: #10b981;" class="val-game-balance">0 Đ</div>
             </div>
 
-            <div class="dice-container">
+            <div class="dice-container" id="bc-dice-group">
                 <div class="dice" id="bc-d1">🍐</div>
                 <div class="dice" id="bc-d2">🦀</div>
                 <div class="dice" id="bc-d3">🐟</div>
@@ -557,7 +592,7 @@
                 <div style="font-size: 20px; font-weight: bold; color: #10b981;" class="val-game-balance">0 Đ</div>
             </div>
 
-            <div class="slot-container">
+            <div class="slot-container" id="slot-group">
                 <div class="slot-box" id="slot-1">💎</div>
                 <div class="slot-box" id="slot-2">7️⃣</div>
                 <div class="slot-box" id="slot-3">🔔</div>
@@ -577,7 +612,7 @@
             </div>
         </div>
 
-        <!-- 5. APP XÓC ĐĨA (GAME MỚI 1) -->
+        <!-- 5. APP XÓC ĐĨA -->
         <div id="view-game-xocdia" class="view">
             <div class="app-header">
                 <button class="btn-back" onclick="openApp('home')">← Trang chủ</button>
@@ -598,8 +633,8 @@
             </div>
 
             <div class="bet-group">
-                <button class="btn-bet btn-xiu" onclick="selectXdChoice('CHAN')">CHẴN (4 Đỏ/4 Trắng/2-2)</button>
-                <button class="btn-bet btn-tai" onclick="selectXdChoice('LE')">LẺ (3 Đỏ/3 Trắng)</button>
+                <button class="btn-bet btn-xiu" id="btn-xd-chan" onclick="selectXdChoice('CHAN')">CHẴN (4 Đỏ/4 Trắng/2-2)</button>
+                <button class="btn-bet btn-tai" id="btn-xd-le" onclick="selectXdChoice('LE')">LẺ (3 Đỏ/3 Trắng)</button>
             </div>
 
             <input type="number" id="xd-bet-input" placeholder="Số tiền cược" value="10000">
@@ -616,7 +651,7 @@
             </div>
         </div>
 
-        <!-- 6. APP BACCARAT (GAME MỚI 2) -->
+        <!-- 6. APP BACCARAT -->
         <div id="view-game-baccarat" class="view">
             <div class="app-header">
                 <button class="btn-back" onclick="openApp('home')">← Trang chủ</button>
@@ -642,9 +677,9 @@
             </div>
 
             <div class="bet-group">
-                <button class="btn-bet" style="background: #2563eb;" onclick="selectBacChoice('PLAYER')">PLAYER (x2)</button>
-                <button class="btn-bet" style="background: #059669;" onclick="selectBacChoice('TIE')">HÒA (x8)</button>
-                <button class="btn-bet" style="background: #dc2626;" onclick="selectBacChoice('BANKER')">BANKER (x1.95)</button>
+                <button class="btn-bet" id="btn-bac-player" style="background: #2563eb;" onclick="selectBacChoice('PLAYER')">PLAYER (x2)</button>
+                <button class="btn-bet" id="btn-bac-tie" style="background: #059669;" onclick="selectBacChoice('TIE')">HÒA (x8)</button>
+                <button class="btn-bet" id="btn-bac-banker" style="background: #dc2626;" onclick="selectBacChoice('BANKER')">BANKER (x1.95)</button>
             </div>
 
             <input type="number" id="bac-bet-input" placeholder="Số tiền cược" value="10000">
@@ -661,7 +696,83 @@
             </div>
         </div>
 
-        <!-- 7. APP NGÂN HÀNG FULL -->
+        <!-- 7. APP RỒNG HỔ (DRAGON TIGER) -->
+        <div id="view-game-rongho" class="view">
+            <div class="app-header">
+                <button class="btn-back" onclick="openApp('home')">← Trang chủ</button>
+                <span style="font-weight: bold;">Rồng Hổ Đại Chiến</span>
+                <span style="width: 40px;"></span>
+            </div>
+
+            <div class="card">
+                <div style="font-size: 11px; color: #94a3b8;">SỐ DƯ GAME</div>
+                <div style="font-size: 20px; font-weight: bold; color: #10b981;" class="val-game-balance">0 Đ</div>
+            </div>
+
+            <div style="display: flex; justify-content: space-around; margin: 10px 0;">
+                <div style="text-align: center;">
+                    <div style="font-size: 11px; color: #ef4444; margin-bottom: 4px; font-weight: bold;">🐉 RỒNG (DRAGON)</div>
+                    <div class="card-box" id="rh-dragon-card">?</div>
+                </div>
+                <div style="display: flex; align-items: center; font-weight: bold; font-size: 16px;">VS</div>
+                <div style="text-align: center;">
+                    <div style="font-size: 11px; color: #eab308; margin-bottom: 4px; font-weight: bold;">🐅 HỔ (TIGER)</div>
+                    <div class="card-box" id="rh-tiger-card">?</div>
+                </div>
+            </div>
+
+            <div class="bet-group">
+                <button class="btn-bet" id="btn-rh-dragon" style="background: #dc2626;" onclick="selectRhChoice('DRAGON')">RỒNG (x2)</button>
+                <button class="btn-bet" id="btn-rh-tie" style="background: #059669;" onclick="selectRhChoice('TIE')">HÒA (x8)</button>
+                <button class="btn-bet" id="btn-rh-tiger" style="background: #d97706;" onclick="selectRhChoice('TIGER')">HỔ (x2)</button>
+            </div>
+
+            <input type="number" id="rh-bet-input" placeholder="Số tiền cược" value="10000">
+            <button class="btn-primary" id="btn-play-rh" style="background: #b91c1c; color: #fff;" onclick="playRongHo()">RÚT BÀI RỒNG HỔ</button>
+
+            <div id="rh-result" style="text-align: center; margin: 6px 0; font-weight: bold; min-height: 18px; font-size: 12px;"></div>
+
+            <div class="withdraw-section">
+                <div class="section-title">RÚT TIỀN VỀ NGÂN HÀNG</div>
+                <select id="rh-bank-select" class="all-bank-options"></select>
+                <input type="text" id="rh-acc-input" placeholder="Nhập số tài khoản nhận">
+                <input type="number" id="rh-withdraw-input" placeholder="Nhập số tiền rút">
+                <button class="btn-primary" id="btn-withdraw-rh" style="background: #10b981; color: #fff;" onclick="withdrawGame('rh-bank-select', 'rh-acc-input', 'rh-withdraw-input', 'btn-withdraw-rh')">RÚT NGAY VỀ VÍ</button>
+            </div>
+        </div>
+
+        <!-- 8. APP LUCKY WHEEL -->
+        <div id="view-game-wheel" class="view">
+            <div class="app-header">
+                <button class="btn-back" onclick="openApp('home')">← Trang chủ</button>
+                <span style="font-weight: bold;">Vòng Quay May Mắn</span>
+                <span style="width: 40px;"></span>
+            </div>
+
+            <div class="card">
+                <div style="font-size: 11px; color: #94a3b8;">SỐ DƯ GAME</div>
+                <div style="font-size: 20px; font-weight: bold; color: #10b981;" class="val-game-balance">0 Đ</div>
+            </div>
+
+            <div class="wheel-display" id="wheel-box">
+                🎡
+            </div>
+
+            <input type="number" id="wheel-bet-input" placeholder="Số tiền cược mỗi vòng quay" value="10000">
+            <button class="btn-primary" id="btn-play-wheel" style="background: #eab308; color: #000;" onclick="playLuckyWheel()">QUAY VÒNG QUAY</button>
+
+            <div id="wheel-result" style="text-align: center; margin: 8px 0; font-weight: bold; min-height: 18px; font-size: 12px;"></div>
+
+            <div class="withdraw-section">
+                <div class="section-title">RÚT TIỀN VỀ NGÂN HÀNG</div>
+                <select id="wheel-bank-select" class="all-bank-options"></select>
+                <input type="text" id="wheel-acc-input" placeholder="Nhập số tài khoản nhận">
+                <input type="number" id="wheel-withdraw-input" placeholder="Nhập số tiền rút">
+                <button class="btn-primary" id="btn-withdraw-wheel" style="background: #10b981; color: #fff;" onclick="withdrawGame('wheel-bank-select', 'wheel-acc-input', 'wheel-withdraw-input', 'btn-withdraw-wheel')">RÚT NGAY VỀ VÍ</button>
+            </div>
+        </div>
+
+        <!-- 9. APP NGÂN HÀNG FULL -->
         <div id="view-bank" class="view">
             <div class="app-header">
                 <button class="btn-back" onclick="openApp('home')">← Trang chủ</button>
@@ -671,62 +782,71 @@
 
             <div id="bank-register-screen">
                 <h3 style="margin-bottom: 8px; font-size: 15px;">Mở Tài Khoản Ngân Hàng</h3>
-                <p style="font-size: 11px; color: #94a3b8; margin-bottom: 12px;">Chọn ngân hàng bạn muốn mở:</p>
-                
-                <select id="select-bank-name" class="all-bank-options"></select>
-                <button class="btn-primary" id="btn-create-bank" onclick="createBankAccount()">TẠO TÀI KHOẢN MIỄN PHÍ</button>
+                <p style="font-size: 11px; color: #94a3b8; margin-bottom: 12px;">Tạo thẻ ngân hàng ảo để nạp/rút tiền chơi game.</p>
+                <select id="reg-bank-select" class="all-bank-options"></select>
+                <input type="text" id="reg-name-input" placeholder="Họ và tên chủ tài khoản">
+                <input type="text" id="reg-acc-input" placeholder="Số tài khoản tự chọn">
+                <button class="btn-primary" style="margin-top: 6px;" onclick="registerBank()">TẠO TÀI KHOẢN</button>
             </div>
 
             <div id="bank-main-screen" style="display: none;">
                 <div class="bank-card">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 12px; font-weight: bold;" id="display-bank-name">MBBANK</span>
-                        <button style="background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 10px; cursor: pointer;" onclick="resetBankAccount()">Đổi Ngân Hàng</button>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <span style="font-weight: bold; font-size: 13px;" id="bank-name-display">MBBANK</span>
+                        <span style="font-size: 10px; background: rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 6px;">DEBIT</span>
                     </div>
-                    <div style="font-size: 19px; font-weight: bold; margin-top: 4px;" id="bank-balance">0 Đ</div>
-                    <div style="font-size: 11px; margin-top: 4px; opacity: 0.9;">STK: <span id="display-acc-num">--</span></div>
-                    <div style="font-size: 11px; margin-top: 2px; color: #fef08a;">Tiết kiệm: <b id="display-savings-num">0 Đ</b></div>
+                    <div style="font-size: 10px; opacity: 0.8;">SỐ TÀI KHOẢN</div>
+                    <div style="font-size: 14px; font-weight: bold; letter-spacing: 1px; margin-bottom: 8px;" id="bank-acc-display">123456789</div>
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                        <div>
+                            <div style="font-size: 9px; opacity: 0.8;">CHỦ THẺ</div>
+                            <div style="font-size: 11px; font-weight: bold;" id="bank-user-display">NGUYEN VAN A</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 9px; opacity: 0.8;">SỐ DƯ DỤNG</div>
+                            <div style="font-size: 14px; font-weight: bold; color: #fef08a;" id="bank-balance-display">0 Đ</div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="bank-actions">
-                    <button class="btn-bank-act" onclick="showBankTab('deposit')">📲 Nạp Game</button>
-                    <button class="btn-bank-act" onclick="showBankTab('savings')">🐷 Tiết Kiệm</button>
-                    <button class="btn-bank-act" onclick="showBankTab('qr')">🔳 Mã QR</button>
+                    <button class="btn-bank-act" onclick="showBankSection('send_person')">💸 Chuyển Người Khác</button>
+                    <button class="btn-bank-act" onclick="showBankSection('transfer')">🎮 Chuyển Vào Game</button>
+                    <button class="btn-bank-act" onclick="showBankSection('qr')">🔲 Mã QR</button>
                 </div>
 
-                <!-- TAB NẠP TIỀN GAME -->
-                <div id="bank-tab-deposit" style="display: none; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 12px; margin-bottom: 10px;">
-                    <div class="section-title">NẠP TIỀN VÀO VÍ GAME</div>
-                    <input type="number" id="bank-deposit-input" placeholder="Nhập số tiền nạp sang Game">
-                    <button class="btn-primary" id="btn-deposit-game" style="background: #10b981; color: #fff;" onclick="depositToGame()">XÁC NHẬN CHUYỂN</button>
+                <!-- SUB SECTIONS -->
+                <!-- 1. CHUYỂN TIỀN CHO NGƯỜI KHÁC -->
+                <div id="sec-bank-send-person" style="display: none;" class="card">
+                    <div class="section-title">CHUYỂN TIỀN TỚI NGƯỜI KHÁC</div>
+                    <select id="send-target-bank" class="all-bank-options"></select>
+                    <input type="text" id="send-target-acc" placeholder="Số tài khoản người nhận">
+                    <input type="text" id="send-target-name" placeholder="Tên người nhận">
+                    <input type="number" id="send-target-amount" placeholder="Nhập số tiền chuyển">
+                    <input type="text" id="send-target-msg" placeholder="Lời nhắn (Ví dụ: Chuyển tiền ăn tối)" value="Chuyen tien">
+                    <button class="btn-primary" style="background: #10b981; color: #fff;" onclick="sendMoneyToPerson()">XÁC NHẬN CHUYỂN TIỀN</button>
                 </div>
 
-                <!-- TAB GỬI TIẾT KIỆM (LÃI 1 PHÚT / LẦN) -->
-                <div id="bank-tab-savings" style="display: none; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 12px; margin-bottom: 10px;">
-                    <div class="section-title" style="color: #f59e0b;">GỬI TIẾT KIỆM (LÃI TỰ ĐỘNG 1 PHÚT/LẦN)</div>
-                    <p style="font-size: 10px; color: #94a3b8; margin-bottom: 6px;">
-                        • 1M - 5M: +50k/phút | • 5M - 10M: +100k/phút<br>
-                        • 10M - 20M: +150k/phút | • Trên 20M: +200k/phút
-                    </p>
-                    <input type="number" id="savings-amount-input" placeholder="Nhập số tiền gửi / rút">
-                    <div style="display: flex; gap: 8px;">
-                        <button class="btn-primary" style="background: #10b981; color: #fff;" onclick="handleSavings('deposit')">Gửi Tiết Kiệm</button>
-                        <button class="btn-primary" style="background: #ef4444; color: #fff;" onclick="handleSavings('withdraw')">Rút Tiết Kiệm</button>
+                <!-- 2. CHUYỂN VÀO GAME -->
+                <div id="sec-bank-transfer" style="display: none;" class="card">
+                    <div class="section-title">CHUYỂN TIỀN VÀO GAME</div>
+                    <input type="number" id="trans-amount-input" placeholder="Nhập số tiền chuyển vào game">
+                    <button class="btn-primary" style="background: #3b82f6; color: #fff;" onclick="transferToGame()">NẠP VÀO GAME</button>
+                </div>
+
+                <!-- 3. MÃ QR -->
+                <div id="sec-bank-qr" style="display: none;" class="qr-box">
+                    <div style="font-weight: bold; font-size: 12px; margin-bottom: 4px;">MÃ QR THANH TOÁN</div>
+                    <div style="width: 120px; height: 120px; background: #000; display: flex; justify-content: center; align-items: center; color: #fff; font-size: 40px; border-radius: 8px;">
+                        📱
                     </div>
+                    <div style="font-size: 10px; margin-top: 6px; color: #475569;" id="qr-info-text">Quét mã để chuyển khoản</div>
                 </div>
 
-                <!-- TAB MÃ QR -->
-                <div id="bank-tab-qr" style="display: none; margin-bottom: 10px;">
-                    <div class="qr-box">
-                        <div style="font-weight: bold; font-size: 13px;" id="qr-bank-title">MBBANK</div>
-                        <div style="font-size: 40px; margin: 5px 0;">🔳</div>
-                        <div style="font-size: 11px;">STK: <b id="qr-acc-num">123456789</b></div>
-                        <div style="font-size: 10px; color: #64748b; margin-top: 4px;">Quét mã để nhận tiền chuyển khoản</div>
-                    </div>
+                <div class="section-title">LỊCH SỬ GIAO DỊCH</div>
+                <div class="history-box" id="bank-history-list">
+                    <div style="text-align: center; font-size: 11px; color: #64748b; padding-top: 10px;">Chưa có giao dịch</div>
                 </div>
-
-                <div class="section-title">Biến Động Số Dư (Lịch Sử)</div>
-                <div class="history-box" id="history-list"></div>
             </div>
         </div>
 
@@ -738,636 +858,905 @@
 </div>
 
 <script>
-    // LIST NGÂN HÀNG ĐẦY ĐỦ
-    const ALL_BANKS = [
-        "MBBank (NH Quân Đội)",
-        "Vietcombank",
-        "Techcombank",
-        "VPBank",
-        "Agribank",
+    // ================= SOUND ENGINE (WEB AUDIO API) =================
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new AudioCtx();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+    }
+
+    function playSoundEffect(type) {
+        try {
+            initAudio();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'click') {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, now);
+                osc.frequency.exponentialRampToValueAtTime(200, now + 0.05);
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.05);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.05);
+            } 
+            else if (type === 'notif') {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, now); // C5
+                osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.25);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.25);
+            }
+            else if (type === 'shake' || type === 'spin') {
+                const bufferSize = audioCtx.sampleRate * 0.05;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 800;
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.05);
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                noise.start(now);
+            }
+            else if (type === 'card') {
+                const bufferSize = audioCtx.sampleRate * 0.08;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 1200;
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.4, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.08);
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                noise.start(now);
+            }
+            else if (type === 'win') {
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                    gain.gain.setValueAtTime(0.3, now + idx * 0.08);
+                    gain.gain.linearRampToValueAtTime(0, now + idx * 0.08 + 0.2);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + 0.2);
+                });
+            }
+            else if (type === 'lose') {
+                const notes = [400, 350, 300, 250];
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                    gain.gain.setValueAtTime(0.2, now + idx * 0.1);
+                    gain.gain.linearRampToValueAtTime(0, now + idx * 0.1 + 0.15);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.1);
+                    osc.stop(now + idx * 0.1 + 0.15);
+                });
+            }
+        } catch(e) {
+            console.error("Audio error:", e);
+        }
+    }
+
+    // LIST NGÂN HÀNG VIỆT NAM
+    const BANKS_LIST = [
+        "MBBank (Ngân hàng Quân Đội)",
+        "Vietcombank (VCB)",
         "VietinBank",
         "BIDV",
-        "ACB",
-        "TPBank"
+        "Techcombank (TCB)",
+        "Agribank",
+        "VPBank",
+        "TPBank",
+        "Acb",
+        "Sacombank",
+        "VIB",
+        "HDBank",
+        "Momo / ZaloPay"
     ];
 
-    function initBankOptions() {
+    // BAN CỜ BẦU CUA SYMBOLS
+    const BC_SYMBOLS = ['🍐', '🦀', '🦐', '🐟', '🐓', '🦌'];
+    const BC_NAMES = ['Bầu', 'Cua', 'Tôm', 'Cá', 'Gà', 'Nai'];
+
+    // DỮ LIỆU GAME (LƯU LOCALSTORAGE)
+    let appData = {
+        bankAccount: null, // { bank, name, acc, balance }
+        gameBalance: 0,
+        history: [],
+        lastClaimDate: null
+    };
+
+    // BIẾN CƯỢC CỦA CÁC TRÒ CHƠI
+    let txChoice = null;
+    let bcChoice = null;
+    let xdChoice = null;
+    let bacChoice = null;
+    let rhChoice = null;
+
+    // KHỞI TẠO
+    window.onload = function() {
+        loadData();
+        initClock();
+        initBankSelects();
+        updateUI();
+
+        // Kích hoạt audio khi chạm vào màn hình lần đầu
+        document.body.addEventListener('click', () => {
+            initAudio();
+        }, { once: true });
+    };
+
+    function loadData() {
+        const saved = localStorage.getItem('PHONE_OS_CASINO_DATA');
+        if (saved) {
+            try {
+                appData = JSON.parse(saved);
+            } catch(e) {
+                console.error("Lỗi parse data:", e);
+            }
+        }
+    }
+
+    function saveData() {
+        localStorage.setItem('PHONE_OS_CASINO_DATA', JSON.stringify(appData));
+        updateUI();
+    }
+
+    function updateUI() {
+        // Cập nhật số dư game
+        const gameBalElements = document.querySelectorAll('.val-game-balance');
+        gameBalElements.forEach(el => {
+            el.innerText = formatVNĐ(appData.gameBalance);
+        });
+
+        // Kiểm tra nút nhận quà free
+        const today = new Date().toDateString();
+        const btnClaim = document.getElementById('btn-claim-free');
+        const claimDesc = document.getElementById('claim-desc');
+        if (appData.lastClaimDate === today) {
+            btnClaim.disabled = true;
+            btnClaim.innerText = "ĐÃ NHẬN HÔM NAY";
+            claimDesc.innerText = "Quay lại vào ngày mai nhé!";
+        } else {
+            btnClaim.disabled = false;
+            btnClaim.innerText = "NHẬN 100.000 Đ FREE";
+            claimDesc.innerText = "Nhận ngay 100.000 VNĐ (1 lần/ngày)";
+        }
+
+        // Cập nhật Ngân Hàng
+        if (appData.bankAccount) {
+            document.getElementById('bank-register-screen').style.display = 'none';
+            document.getElementById('bank-main-screen').style.display = 'block';
+            
+            document.getElementById('bank-name-display').innerText = appData.bankAccount.bank.split('(')[0];
+            document.getElementById('bank-acc-display').innerText = appData.bankAccount.acc;
+            document.getElementById('bank-user-display').innerText = appData.bankAccount.name.toUpperCase();
+            document.getElementById('bank-balance-display').innerText = formatVNĐ(appData.bankAccount.balance);
+            document.getElementById('qr-info-text').innerText = `${appData.bankAccount.bank.split('(')[0]} - ${appData.bankAccount.acc}`;
+
+            renderHistory();
+        } else {
+            document.getElementById('bank-register-screen').style.display = 'block';
+            document.getElementById('bank-main-screen').style.display = 'none';
+        }
+    }
+
+    function initBankSelects() {
         const selects = document.querySelectorAll('.all-bank-options');
         selects.forEach(select => {
-            select.innerHTML = '<option value="">-- Chọn ngân hàng --</option>';
-            ALL_BANKS.forEach(bank => {
+            select.innerHTML = '';
+            BANKS_LIST.forEach(b => {
                 const opt = document.createElement('option');
-                opt.value = bank.split(' ')[0];
-                opt.innerText = bank;
+                opt.value = b;
+                opt.innerText = b;
                 select.appendChild(opt);
             });
         });
     }
-    initBankOptions();
 
-    // 1. CẬP NHẬT THỜI GIAN THỰC
-    function updateVietnamClock() {
-        const now = new Date();
-        const options = {
-            timeZone: 'Asia/Ho_Chi_Minh',
-            hour12: false,
-            hour: '2-digit', minute: '2-digit', second: '2-digit',
-            day: '2-digit', month: '2-digit'
-        };
-        const formatter = new Intl.DateTimeFormat('vi-VN', options);
-        const parts = formatter.formatToParts(now);
-        
-        let hh, mm, ss, day, month;
-        parts.forEach(p => {
-            if(p.type === 'hour') hh = p.value;
-            if(p.type === 'minute') mm = p.value;
-            if(p.type === 'second') ss = p.value;
-            if(p.type === 'day') day = p.value;
-            if(p.type === 'month') month = p.value;
-        });
-
-        document.getElementById('vietnam-clock').innerText = `${hh}:${mm}:${ss} - ${day}/${month}`;
+    function initClock() {
+        setInterval(() => {
+            const now = new Date();
+            const timeStr = now.toTimeString().split(' ')[0];
+            const dateStr = String(now.getDate()).padStart(2, '0') + '/' + String(now.getMonth() + 1).padStart(2, '0');
+            document.getElementById('vietnam-clock').innerText = `${timeStr} - ${dateStr}`;
+        }, 1000);
     }
-    setInterval(updateVietnamClock, 1000);
-    updateVietnamClock();
 
-    // SOUND SYNTH
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    function playSound(type) {
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
+    function formatVNĐ(val) {
+        return Number(val).toLocaleString('vi-VN') + ' Đ';
+    }
 
-        if (type === 'dice') {
-            osc.type = 'square';
-            osc.frequency.setValueAtTime(250, audioCtx.currentTime);
-            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.08);
-        } else if (type === 'win') {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(450, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(900, audioCtx.currentTime + 0.25);
-            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.25);
-        } else if (type === 'lose') {
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(280, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.25);
-            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.25);
+    // CHUYỂN MÀN HÌNH APP
+    function openApp(appId) {
+        playSoundEffect('click');
+        const views = document.querySelectorAll('.view');
+        views.forEach(v => v.classList.remove('active'));
+
+        const target = document.getElementById(`view-${appId}`);
+        if (target) {
+            target.classList.add('active');
         }
     }
 
-    // THÔNG BÁO BANNER (NOTIFICATION)
-    function showNotification(icon, title, message) {
+    // BANNER THÔNG BÁO
+    function showNotification(title, body, icon = '🔔') {
+        playSoundEffect('notif');
         const banner = document.getElementById('notif-banner');
-        document.getElementById('notif-icon').innerText = icon;
         document.getElementById('notif-title').innerText = title;
-        document.getElementById('notif-body').innerText = message;
+        document.getElementById('notif-body').innerText = body;
+        document.getElementById('notif-icon').innerText = icon;
 
         banner.classList.add('show');
-        setTimeout(() => banner.classList.remove('show'), 3200);
-    }
-
-    // ANTI-SPAM BUTTON
-    function applyCooldown(buttonId, delayMs = 1500) {
-        const btn = document.getElementById(buttonId);
-        if (!btn) return;
-        btn.disabled = true;
-        let originalText = btn.innerText;
         setTimeout(() => {
-            btn.disabled = false;
-            btn.innerText = originalText;
-        }, delayMs);
+            banner.classList.remove('show');
+        }, 3500);
     }
 
-    // DỮ LIỆU CƠ SỞ (LOCAL STORAGE)
-    let gameBalance = parseInt(localStorage.getItem('app_game_bal')) || 0;
-    let bankBalance = parseInt(localStorage.getItem('app_bank_bal')) || 0;
-    let savingsBalance = parseInt(localStorage.getItem('app_savings_bal')) || 0;
-    let bankInfo = JSON.parse(localStorage.getItem('app_bank_info')) || null;
-    let historyData = JSON.parse(localStorage.getItem('app_history')) || [];
-    let lastClaimTime = parseInt(localStorage.getItem('app_last_claim_time')) || 0;
-
-    function updateUI() {
-        document.querySelectorAll('.val-game-balance').forEach(el => {
-            el.innerText = gameBalance.toLocaleString('vi-VN') + ' Đ';
-        });
-        document.getElementById('bank-balance').innerText = bankBalance.toLocaleString('vi-VN') + ' Đ';
-        document.getElementById('display-savings-num').innerText = savingsBalance.toLocaleString('vi-VN') + ' Đ';
-
-        localStorage.setItem('app_game_bal', gameBalance);
-        localStorage.setItem('app_bank_bal', bankBalance);
-        localStorage.setItem('app_savings_bal', savingsBalance);
-        localStorage.setItem('app_history', JSON.stringify(historyData));
-
-        if (bankInfo) {
-            document.getElementById('bank-register-screen').style.display = 'none';
-            document.getElementById('bank-main-screen').style.display = 'block';
-            document.getElementById('display-bank-name').innerText = bankInfo.name.toUpperCase();
-            document.getElementById('display-acc-num').innerText = bankInfo.accountNumber;
-            document.getElementById('bank-app-title').innerText = bankInfo.name;
-            document.getElementById('qr-bank-title').innerText = bankInfo.name.toUpperCase();
-            document.getElementById('qr-acc-num').innerText = bankInfo.accountNumber;
-
-            ['tx', 'bc', 'slot', 'xd', 'bac'].forEach(prefix => {
-                const bSelect = document.getElementById(`${prefix}-bank-select`);
-                const aInput = document.getElementById(`${prefix}-acc-input`);
-                if (bSelect && !bSelect.value) bSelect.value = bankInfo.name;
-                if (aInput && !aInput.value) aInput.value = bankInfo.accountNumber;
-            });
-        } else {
-            document.getElementById('bank-register-screen').style.display = 'block';
-            document.getElementById('bank-main-screen').style.display = 'none';
-            document.getElementById('bank-app-title').innerText = 'Ngân Hàng';
+    // QUÀ TẶNG FREE HẰNG NGÀY
+    function claimFreeMoney() {
+        playSoundEffect('click');
+        const today = new Date().toDateString();
+        if (appData.lastClaimDate === today) {
+            showNotification("Thất bại", "Hôm nay bạn đã nhận quà rồi!", "❌");
+            return;
         }
 
-        const historyEl = document.getElementById('history-list');
-        historyEl.innerHTML = historyData.length === 0 ? '<div style="font-size:11px; color:#64748b; text-align:center;">Chưa có giao dịch</div>' : '';
-        historyData.slice().reverse().forEach(item => {
+        appData.gameBalance += 100000;
+        appData.lastClaimDate = today;
+        saveData();
+
+        playSoundEffect('win');
+        showNotification("Thành Công", "Bạn đã nhận được 100.000 VNĐ quà tặng!", "🎁");
+    }
+
+    // ================= NGÂN HÀNG LOGIC =================
+    function registerBank() {
+        playSoundEffect('click');
+        const bank = document.getElementById('reg-bank-select').value;
+        const name = document.getElementById('reg-name-input').value.trim();
+        const acc = document.getElementById('reg-acc-input').value.trim();
+
+        if (!name || !acc) {
+            showNotification("Lỗi", "Vui lòng điền đầy đủ tên và số tài khoản!", "⚠️");
+            return;
+        }
+
+        appData.bankAccount = {
+            bank: bank,
+            name: name,
+            acc: acc,
+            balance: 500000 // Tặng sẵn 500k làm vốn ngân hàng
+        };
+
+        addHistory("Tạo TK thành công", 500000, "+");
+        saveData();
+        showNotification("Thành công", "Tạo tài khoản thành công! Tặng 500k làm vốn.", "🏦");
+    }
+
+    function showBankSection(secName) {
+        playSoundEffect('click');
+        document.getElementById('sec-bank-send-person').style.display = secName === 'send_person' ? 'block' : 'none';
+        document.getElementById('sec-bank-transfer').style.display = secName === 'transfer' ? 'block' : 'none';
+        document.getElementById('sec-bank-qr').style.display = secName === 'qr' ? 'flex' : 'none';
+    }
+
+    // CHUYỂN TIỀN CHO NGƯỜI KHÁC
+    function sendMoneyToPerson() {
+        playSoundEffect('click');
+        const targetBank = document.getElementById('send-target-bank').value;
+        const targetAcc = document.getElementById('send-target-acc').value.trim();
+        const targetName = document.getElementById('send-target-name').value.trim();
+        const amt = parseInt(document.getElementById('send-target-amount').value);
+        const msg = document.getElementById('send-target-msg').value.trim() || 'Chuyen tien';
+
+        if (!targetAcc || !targetName) {
+            showNotification("Lỗi", "Vui lòng điền tài khoản và tên người nhận!", "⚠️");
+            return;
+        }
+
+        if (isNaN(amt) || amt <= 0) {
+            showNotification("Lỗi", "Số tiền chuyển không hợp lệ!", "⚠️");
+            return;
+        }
+
+        if (amt > appData.bankAccount.balance) {
+            showNotification("Thất bại", "Số dư tài khoản không đủ!", "❌");
+            return;
+        }
+
+        appData.bankAccount.balance -= amt;
+        addHistory(`Chuyển tiền tới ${targetName.toUpperCase()}`, amt, "-");
+        
+        // Clear ô nhập
+        document.getElementById('send-target-acc').value = '';
+        document.getElementById('send-target-name').value = '';
+        document.getElementById('send-target-amount').value = '';
+        
+        saveData();
+        playSoundEffect('win');
+        showNotification("Thành công", `Đã chuyển ${formatVNĐ(amt)} tới ${targetName.toUpperCase()}!`, "💸");
+    }
+
+    function transferToGame() {
+        playSoundEffect('click');
+        const amt = parseInt(document.getElementById('trans-amount-input').value);
+        if (isNaN(amt) || amt <= 0) {
+            showNotification("Lỗi", "Số tiền chuyển không hợp lệ!", "⚠️");
+            return;
+        }
+
+        if (amt > appData.bankAccount.balance) {
+            showNotification("Thất bại", "Số dư ngân hàng không đủ!", "❌");
+            return;
+        }
+
+        appData.bankAccount.balance -= amt;
+        appData.gameBalance += amt;
+        addHistory("Nạp tiền vào Game", amt, "-");
+        document.getElementById('trans-amount-input').value = '';
+        saveData();
+        showNotification("Chuyển tiền", `Đã nạp ${formatVNĐ(amt)} vào Game!`, "🎮");
+    }
+
+    function withdrawGame(bankSelectId, accInputId, amtInputId, btnId) {
+        playSoundEffect('click');
+        const amt = parseInt(document.getElementById(amtInputId).value);
+        const acc = document.getElementById(accInputId).value.trim();
+
+        if (isNaN(amt) || amt <= 0) {
+            showNotification("Lỗi", "Số tiền rút không hợp lệ!", "⚠️");
+            return;
+        }
+
+        if (amt > appData.gameBalance) {
+            showNotification("Thất bại", "Số dư game không đủ!", "❌");
+            return;
+        }
+
+        if (!acc) {
+            showNotification("Lỗi", "Vui lòng nhập số tài khoản nhận!", "⚠️");
+            return;
+        }
+
+        appData.gameBalance -= amt;
+        if (appData.bankAccount && appData.bankAccount.acc === acc) {
+            appData.bankAccount.balance += amt;
+        }
+        addHistory("Rút tiền từ Game", amt, "+");
+        document.getElementById(amtInputId).value = '';
+        saveData();
+
+        showNotification("Rút tiền", `Đã rút ${formatVNĐ(amt)} về TK ${acc}!`, "✅");
+    }
+
+    function addHistory(type, amount, sign) {
+        const now = new Date();
+        const timeStr = `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
+        appData.history.unshift({
+            type: type,
+            amount: amount,
+            sign: sign,
+            time: timeStr
+        });
+        if (appData.history.length > 20) appData.history.pop();
+    }
+
+    function renderHistory() {
+        const list = document.getElementById('bank-history-list');
+        if (!appData.history || appData.history.length === 0) {
+            list.innerHTML = '<div style="text-align: center; font-size: 11px; color: #64748b; padding-top: 10px;">Chưa có giao dịch</div>';
+            return;
+        }
+
+        list.innerHTML = '';
+        appData.history.forEach(item => {
             const div = document.createElement('div');
             div.className = 'history-item';
-            div.innerHTML = `<span>${item.title}</span><span style="color:${item.color}">${item.amount}</span>`;
-            historyEl.appendChild(div);
+            const color = item.sign === '+' ? '#10b981' : '#f87171';
+            div.innerHTML = `
+                <div>
+                    <div>${item.type}</div>
+                    <div style="font-size: 9px; color: #64748b;">${item.time}</div>
+                </div>
+                <div style="font-weight: bold; color: ${color};">${item.sign}${formatVNĐ(item.amount)}</div>
+            `;
+            list.appendChild(div);
         });
-
-        checkDailyClaimStatus();
     }
 
-    function openApp(appName) {
-        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-        document.getElementById('view-' + appName).classList.add('active');
-    }
-
-    // 2. NHẬN QUÀ 100K HẰNG NGÀY
-    function checkDailyClaimStatus() {
-        const btn = document.getElementById('btn-claim-free');
-        const desc = document.getElementById('claim-desc');
-        const now = Date.now();
-        const oneDayMs = 24 * 60 * 60 * 1000;
-
-        if (now - lastClaimTime < oneDayMs) {
-            btn.disabled = true;
-            const remainingMs = oneDayMs - (now - lastClaimTime);
-            const hours = Math.floor(remainingMs / (1000 * 60 * 60));
-            const minutes = Math.floor((remainingMs % (1000 * 60 * 60)) / (1000 * 60));
-            btn.innerText = `ĐÃ NHẬN HÔM NAY`;
-            desc.innerText = `Lượt tiếp theo sau: ${hours}h ${minutes}p`;
-        } else {
-            btn.disabled = false;
-            btn.innerText = `NHẬN 100.000 Đ FREE`;
-            desc.innerText = `Nhận ngay 100.000 VNĐ (1 lần/ngày)`;
-        }
-    }
-
-    function claimFreeMoney() {
-        const now = Date.now();
-        const oneDayMs = 24 * 60 * 60 * 1000;
-
-        if (now - lastClaimTime < oneDayMs) return alert("Mỗi ngày bạn chỉ nhận quà được 1 lần thôi nha!");
-
-        lastClaimTime = now;
-        localStorage.setItem('app_last_claim_time', lastClaimTime);
-        gameBalance += 100000;
-        updateUI();
-        showNotification('🎁', 'Thành Công', 'Bạn đã nhận 100.000 Đ quà tặng điểm danh hàng ngày!');
-        playSound('win');
-    }
-
-    // 3. TIẾT KIỆM & LÃI 1 PHÚT
-    function handleSavings(type) {
-        const amount = parseInt(document.getElementById('savings-amount-input').value);
-        if (isNaN(amount) || amount <= 0) return alert('Số tiền không hợp lệ!');
-
-        if (type === 'deposit') {
-            if (amount > bankBalance) return alert('Số dư ngân hàng không đủ!');
-            bankBalance -= amount;
-            savingsBalance += amount;
-            historyData.push({ title: 'Gửi tiết kiệm', amount: `-${amount.toLocaleString('vi-VN')} Đ`, color: '#ef4444' });
-            showNotification('🐷', 'Tiết kiệm', `Đã gửi ${amount.toLocaleString('vi-VN')} Đ vào tiết kiệm.`);
-        } else {
-            if (amount > savingsBalance) return alert('Số dư tiết kiệm không đủ!');
-            savingsBalance -= amount;
-            bankBalance += amount;
-            historyData.push({ title: 'Rút tiết kiệm', amount: `+${amount.toLocaleString('vi-VN')} Đ`, color: '#10b981' });
-            showNotification('💵', 'Rút tiết kiệm', `Đã rút ${amount.toLocaleString('vi-VN')} Đ về tài khoản chính.`);
-        }
-
-        document.getElementById('savings-amount-input').value = '';
-        updateUI();
-    }
-
-    setInterval(() => {
-        if (savingsBalance >= 1000000) {
-            let interest = 0;
-            if (savingsBalance >= 20000000) interest = 200000;
-            else if (savingsBalance >= 10000000) interest = 150000;
-            else if (savingsBalance >= 5000000) interest = 100000;
-            else if (savingsBalance >= 1000000) interest = 50000;
-
-            if (interest > 0) {
-                bankBalance += interest;
-                historyData.push({ title: 'Lãi tiết kiệm (1 phút)', amount: `+${interest.toLocaleString('vi-VN')} Đ`, color: '#10b981' });
-                updateUI();
-                showNotification('📈', 'Nhận Lãi Tiết Kiệm', `+${interest.toLocaleString('vi-VN')} Đ tiền lãi vừa cộng vào tài khoản!`);
-                playSound('win');
-            }
-        }
-    }, 60000);
-
-    /* 4. GAME 1: TÀI XỈU */
-    const txDiceIcons = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
-    let selectedTxChoice = null;
-
-    function selectTxChoice(val) {
-        selectedTxChoice = val;
-        document.querySelectorAll('#view-game-taixiu .btn-bet').forEach(b => b.classList.remove('active'));
-        if (val === 'TAI') document.querySelector('#view-game-taixiu .btn-tai').classList.add('active');
-        else document.querySelector('#view-game-taixiu .btn-xiu').classList.add('active');
+    // ================= TÀI XỈU LOGIC =================
+    function selectTxChoice(choice) {
+        playSoundEffect('click');
+        txChoice = choice;
+        document.getElementById('btn-tx-xiu').classList.toggle('active', choice === 'XIU');
+        document.getElementById('btn-tx-tai').classList.toggle('active', choice === 'TAI');
     }
 
     function playTx() {
-        const amount = parseInt(document.getElementById('tx-bet-input').value);
-        if (!selectedTxChoice) return alert('Vui lòng chọn TÀI hoặc XỈU!');
-        if (isNaN(amount) || amount <= 0) return alert('Số tiền không hợp lệ!');
-        if (amount > gameBalance) return alert('Số dư game không đủ!');
+        playSoundEffect('click');
+        if (!txChoice) {
+            showNotification("Cảnh báo", "Vui lòng chọn TÀI hoặc XỈU!", "⚠️");
+            return;
+        }
 
-        applyCooldown('btn-play-tx', 1800);
+        const bet = parseInt(document.getElementById('tx-bet-input').value);
+        if (isNaN(bet) || bet <= 0 || bet > appData.gameBalance) {
+            showNotification("Lỗi", "Số tiền cược không hợp lệ hoặc vượt quá số dư!", "❌");
+            return;
+        }
 
-        const d1 = document.getElementById('tx-d1');
-        const d2 = document.getElementById('tx-d2');
-        const d3 = document.getElementById('tx-d3');
-        const res = document.getElementById('tx-result');
+        appData.gameBalance -= bet;
+        saveData();
 
-        d1.classList.add('shake'); d2.classList.add('shake'); d3.classList.add('shake');
-        res.innerText = 'Đang xóc...';
-        let timer = setInterval(() => playSound('dice'), 90);
+        const group = document.getElementById('tx-dice-group');
+        group.classList.add('shake');
+        document.getElementById('btn-play-tx').disabled = true;
+
+        const shakeInterval = setInterval(() => {
+            playSoundEffect('shake');
+        }, 120);
 
         setTimeout(() => {
-            clearInterval(timer);
-            d1.classList.remove('shake'); d2.classList.remove('shake'); d3.classList.remove('shake');
+            clearInterval(shakeInterval);
+            group.classList.remove('shake');
+            document.getElementById('btn-play-tx').disabled = false;
 
-            const v1 = Math.floor(Math.random() * 6) + 1;
-            const v2 = Math.floor(Math.random() * 6) + 1;
-            const v3 = Math.floor(Math.random() * 6) + 1;
+            const d1 = Math.floor(Math.random() * 6) + 1;
+            const d2 = Math.floor(Math.random() * 6) + 1;
+            const d3 = Math.floor(Math.random() * 6) + 1;
 
-            d1.innerText = txDiceIcons[v1 - 1];
-            d2.innerText = txDiceIcons[v2 - 1];
-            d3.innerText = txDiceIcons[v3 - 1];
+            const diceChars = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+            document.getElementById('tx-d1').innerText = diceChars[d1 - 1];
+            document.getElementById('tx-d2').innerText = diceChars[d2 - 1];
+            document.getElementById('tx-d3').innerText = diceChars[d3 - 1];
 
-            const total = v1 + v2 + v3;
-            const win = (total >= 11) ? 'TAI' : 'XIU';
+            const total = d1 + d2 + d3;
+            const resultStr = total >= 11 ? 'TAI' : 'XIU';
 
-            if (selectedTxChoice === win) {
-                gameBalance += amount;
-                res.style.color = '#10b981';
-                res.innerText = `Thắng +${amount.toLocaleString('vi-VN')} Đ (${total} - ${win})`;
-                playSound('win');
-                showNotification('🎲', 'Tài Xỉu thắng', `+${amount.toLocaleString('vi-VN')} Đ!`);
+            let msg = `Tổng: ${total} điểm (${resultStr}) - `;
+            if (txChoice === resultStr) {
+                const win = bet * 2;
+                appData.gameBalance += win;
+                msg += `<span style="color: #10b981;">THẮNG +${formatVNĐ(win)}</span>`;
+                playSoundEffect('win');
+                showNotification("Thắng rồi!", `Bạn thắng ${formatVNĐ(win)} Tài Xỉu!`, "🎉");
             } else {
-                gameBalance -= amount;
-                res.style.color = '#ef4444';
-                res.innerText = `Thua -${amount.toLocaleString('vi-VN')} Đ (${total} - ${win})`;
-                playSound('lose');
-                showNotification('🎲', 'Tài Xỉu thua', `-${amount.toLocaleString('vi-VN')} Đ`);
+                msg += `<span style="color: #f87171;">THUA -${formatVNĐ(bet)}</span>`;
+                playSoundEffect('lose');
             }
-            updateUI();
-        }, 900);
+
+            document.getElementById('tx-result').innerHTML = msg;
+            saveData();
+        }, 1200);
     }
 
-    /* GAME 2: BẦU CUA */
-    const bcIcons = ['🍐', '🦀', '🦐', '🐟', '🐓', '🦌'];
-    const bcNames = ['Bầu', 'Cua', 'Tôm', 'Cá', 'Gà', 'Nai'];
-    let selectedBcChoice = null;
-
+    // ================= BẦU CUA LOGIC =================
     function selectBcChoice(index) {
-        selectedBcChoice = index;
-        document.querySelectorAll('.bc-item').forEach((item, idx) => {
-            if (idx === index) item.classList.add('active');
-            else item.classList.remove('active');
+        playSoundEffect('click');
+        bcChoice = index;
+        const items = document.querySelectorAll('.bc-item');
+        items.forEach((item, idx) => {
+            item.classList.toggle('active', idx === index);
         });
     }
 
     function playBc() {
-        const amount = parseInt(document.getElementById('bc-bet-input').value);
-        if (selectedBcChoice === null) return alert('Vui lòng chọn 1 linh vật!');
-        if (isNaN(amount) || amount <= 0) return alert('Số tiền không hợp lệ!');
-        if (amount > gameBalance) return alert('Số dư game không đủ!');
+        playSoundEffect('click');
+        if (bcChoice === null) {
+            showNotification("Cảnh báo", "Vui lòng chọn 1 linh vật bầu cua!", "⚠️");
+            return;
+        }
 
-        applyCooldown('btn-play-bc', 1800);
+        const bet = parseInt(document.getElementById('bc-bet-input').value);
+        if (isNaN(bet) || bet <= 0 || bet > appData.gameBalance) {
+            showNotification("Lỗi", "Số tiền cược không hợp lệ!", "❌");
+            return;
+        }
 
-        const d1 = document.getElementById('bc-d1');
-        const d2 = document.getElementById('bc-d2');
-        const d3 = document.getElementById('bc-d3');
-        const res = document.getElementById('bc-result');
+        appData.gameBalance -= bet;
+        saveData();
 
-        d1.classList.add('shake'); d2.classList.add('shake'); d3.classList.add('shake');
-        res.innerText = 'Đang mở bát...';
-        let timer = setInterval(() => playSound('dice'), 90);
+        const group = document.getElementById('bc-dice-group');
+        group.classList.add('shake');
+        document.getElementById('btn-play-bc').disabled = true;
+
+        const shakeInterval = setInterval(() => {
+            playSoundEffect('shake');
+        }, 120);
 
         setTimeout(() => {
-            clearInterval(timer);
-            d1.classList.remove('shake'); d2.classList.remove('shake'); d3.classList.remove('shake');
+            clearInterval(shakeInterval);
+            group.classList.remove('shake');
+            document.getElementById('btn-play-bc').disabled = false;
 
-            const v1 = Math.floor(Math.random() * 6);
-            const v2 = Math.floor(Math.random() * 6);
-            const v3 = Math.floor(Math.random() * 6);
+            const r1 = Math.floor(Math.random() * 6);
+            const r2 = Math.floor(Math.random() * 6);
+            const r3 = Math.floor(Math.random() * 6);
 
-            d1.innerText = bcIcons[v1];
-            d2.innerText = bcIcons[v2];
-            d3.innerText = bcIcons[v3];
+            document.getElementById('bc-d1').innerText = BC_SYMBOLS[r1];
+            document.getElementById('bc-d2').innerText = BC_SYMBOLS[r2];
+            document.getElementById('bc-d3').innerText = BC_SYMBOLS[r3];
 
-            const results = [v1, v2, v3];
-            const matchCount = results.filter(x => x === selectedBcChoice).length;
+            let count = 0;
+            if (r1 === bcChoice) count++;
+            if (r2 === bcChoice) count++;
+            if (r3 === bcChoice) count++;
 
-            if (matchCount > 0) {
-                const winAmount = amount * matchCount;
-                gameBalance += winAmount;
-                res.style.color = '#10b981';
-                res.innerText = `Trúng ${matchCount} con ${bcNames[selectedBcChoice]}! +${winAmount.toLocaleString('vi-VN')} Đ`;
-                playSound('win');
-                showNotification('🦀', 'Bầu Cua thắng', `+${winAmount.toLocaleString('vi-VN')} Đ`);
+            let msg = `Kết quả: ${BC_NAMES[r1]} - ${BC_NAMES[r2]} - ${BC_NAMES[r3]} | `;
+            if (count > 0) {
+                const win = bet + (bet * count);
+                appData.gameBalance += win;
+                msg += `<span style="color: #10b981;">Trúng ${count} con! Thắng +${formatVNĐ(win)}</span>`;
+                playSoundEffect('win');
+                showNotification("Thắng Bầu Cua!", `Trúng ${count} con ${BC_NAMES[bcChoice]}!`, "🦀");
             } else {
-                gameBalance -= amount;
-                res.style.color = '#ef4444';
-                res.innerText = `Thua -${amount.toLocaleString('vi-VN')} Đ`;
-                playSound('lose');
-                showNotification('🦀', 'Bầu Cua thua', `-${amount.toLocaleString('vi-VN')} Đ`);
+                msg += `<span style="color: #f87171;">Không trúng! Thua -${formatVNĐ(bet)}</span>`;
+                playSoundEffect('lose');
             }
-            updateUI();
-        }, 900);
+
+            document.getElementById('bc-result').innerHTML = msg;
+            saveData();
+        }, 1200);
     }
 
-    /* GAME 3: SLOT MACHINE */
-    const slotIcons = ['💎', '7️⃣', '🔔', '🍇', '🍋', '🍒'];
-
+    // ================= SLOTS LOGIC =================
     function playSlot() {
-        const amount = parseInt(document.getElementById('slot-bet-input').value);
-        if (isNaN(amount) || amount <= 0) return alert('Số tiền cược không hợp lệ!');
-        if (amount > gameBalance) return alert('Số dư game không đủ!');
+        playSoundEffect('click');
+        const bet = parseInt(document.getElementById('slot-bet-input').value);
+        if (isNaN(bet) || bet <= 0 || bet > appData.gameBalance) {
+            showNotification("Lỗi", "Số tiền cược không hợp lệ!", "❌");
+            return;
+        }
 
-        applyCooldown('btn-play-slot', 1800);
+        appData.gameBalance -= bet;
+        saveData();
 
-        const s1 = document.getElementById('slot-1');
-        const s2 = document.getElementById('slot-2');
-        const s3 = document.getElementById('slot-3');
-        const res = document.getElementById('slot-result');
+        const symbols = ['💎', '7️⃣', '🔔', '🍒', '🍋', '👑'];
+        const b1 = document.getElementById('slot-1');
+        const b2 = document.getElementById('slot-2');
+        const b3 = document.getElementById('slot-3');
 
-        s1.classList.add('shake'); s2.classList.add('shake'); s3.classList.add('shake');
-        res.innerText = 'Đang quay hũ...';
-        let timer = setInterval(() => playSound('dice'), 80);
+        document.getElementById('btn-play-slot').disabled = true;
 
-        setTimeout(() => {
-            clearInterval(timer);
-            s1.classList.remove('shake'); s2.classList.remove('shake'); s3.classList.remove('shake');
+        let spins = 0;
+        const timer = setInterval(() => {
+            playSoundEffect('spin');
+            b1.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            b2.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            b3.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            spins++;
 
-            const v1 = slotIcons[Math.floor(Math.random() * slotIcons.length)];
-            const v2 = slotIcons[Math.floor(Math.random() * slotIcons.length)];
-            const v3 = slotIcons[Math.floor(Math.random() * slotIcons.length)];
+            if (spins > 15) {
+                clearInterval(timer);
+                document.getElementById('btn-play-slot').disabled = false;
 
-            s1.innerText = v1; s2.innerText = v2; s3.innerText = v3;
+                const res1 = symbols[Math.floor(Math.random() * symbols.length)];
+                const res2 = symbols[Math.floor(Math.random() * symbols.length)];
+                const res3 = symbols[Math.floor(Math.random() * symbols.length)];
 
-            if (v1 === v2 && v2 === v3) {
-                const winAmount = amount * 10;
-                gameBalance += winAmount;
-                res.style.color = '#10b981';
-                res.innerText = `🎉 NỔ HŨ X10! +${winAmount.toLocaleString('vi-VN')} Đ`;
-                playSound('win');
-                showNotification('🎰', 'NỔ HŨ LỚN', `+${winAmount.toLocaleString('vi-VN')} Đ`);
-            } else if (v1 === v2 || v2 === v3 || v1 === v3) {
-                const winAmount = amount * 2;
-                gameBalance += winAmount;
-                res.style.color = '#f59e0b';
-                res.innerText = `Trúng 2 cặp x2! +${winAmount.toLocaleString('vi-VN')} Đ`;
-                playSound('win');
-                showNotification('🎰', 'Slot thắng x2', `+${winAmount.toLocaleString('vi-VN')} Đ`);
-            } else {
-                gameBalance -= amount;
-                res.style.color = '#ef4444';
-                res.innerText = `Chúc may mắn lần sau! -${amount.toLocaleString('vi-VN')} Đ`;
-                playSound('lose');
-                showNotification('🎰', 'Quay hũ thua', `-${amount.toLocaleString('vi-VN')} Đ`);
+                b1.innerText = res1;
+                b2.innerText = res2;
+                b3.innerText = res3;
+
+                let msg = "";
+                if (res1 === res2 && res2 === res3) {
+                    const win = bet * 10;
+                    appData.gameBalance += win;
+                    msg = `<span style="color: #10b981;">JACKPOT 3/3! Thắng x10 +${formatVNĐ(win)}</span>`;
+                    playSoundEffect('win');
+                    showNotification("NỔ HŨ!", `Jackpot 3 hàng ngang! Thắng +${formatVNĐ(win)}`, "🎰");
+                } else if (res1 === res2 || res2 === res3 || res1 === res3) {
+                    const win = Math.floor(bet * 2);
+                    appData.gameBalance += win;
+                    msg = `<span style="color: #10b981;">TRÚNG 2/3! Thắng x2 +${formatVNĐ(win)}</span>`;
+                    playSoundEffect('win');
+                } else {
+                    msg = `<span style="color: #f87171;">Chúc bạn may mắn lần sau! -${formatVNĐ(bet)}</span>`;
+                    playSoundEffect('lose');
+                }
+
+                document.getElementById('slot-result').innerHTML = msg;
+                saveData();
             }
-            updateUI();
-        }, 900);
+        }, 80);
     }
 
-    /* GAME 4: XÓC ĐĨA (MỚI) */
-    let selectedXdChoice = null;
-
+    // ================= XÓC ĐĨA LOGIC =================
     function selectXdChoice(choice) {
-        selectedXdChoice = choice;
-        document.querySelectorAll('#view-game-xocdia .btn-bet').forEach(b => b.classList.remove('active'));
-        if (choice === 'CHAN') document.querySelector('#view-game-xocdia .btn-xiu').classList.add('active');
-        else document.querySelector('#view-game-xocdia .btn-tai').classList.add('active');
+        playSoundEffect('click');
+        xdChoice = choice;
+        document.getElementById('btn-xd-chan').classList.toggle('active', choice === 'CHAN');
+        document.getElementById('btn-xd-le').classList.toggle('active', choice === 'LE');
     }
 
     function playXd() {
-        const amount = parseInt(document.getElementById('xd-bet-input').value);
-        if (!selectedXdChoice) return alert('Vui lòng chọn CHẴN hoặc LẺ!');
-        if (isNaN(amount) || amount <= 0) return alert('Số tiền cược không hợp lệ!');
-        if (amount > gameBalance) return alert('Số dư game không đủ!');
+        playSoundEffect('click');
+        if (!xdChoice) {
+            showNotification("Cảnh báo", "Vui lòng chọn CHẴN hoặc LẺ!", "⚠️");
+            return;
+        }
 
-        applyCooldown('btn-play-xd', 1800);
+        const bet = parseInt(document.getElementById('xd-bet-input').value);
+        if (isNaN(bet) || bet <= 0 || bet > appData.gameBalance) {
+            showNotification("Lỗi", "Số tiền cược không hợp lệ!", "❌");
+            return;
+        }
 
-        const coinsArea = document.getElementById('xd-coins');
-        const res = document.getElementById('xd-result');
-        coinsArea.classList.add('shake');
-        res.innerText = 'Đang xóc đĩa...';
-        let timer = setInterval(() => playSound('dice'), 80);
+        appData.gameBalance -= bet;
+        saveData();
+
+        const group = document.getElementById('xd-coins');
+        group.classList.add('shake');
+        document.getElementById('btn-play-xd').disabled = true;
+
+        const shakeInterval = setInterval(() => {
+            playSoundEffect('shake');
+        }, 120);
 
         setTimeout(() => {
-            clearInterval(timer);
-            coinsArea.classList.remove('shake');
+            clearInterval(shakeInterval);
+            group.classList.remove('shake');
+            document.getElementById('btn-play-xd').disabled = false;
 
-            let redCount = 0;
-            for (let i = 1; i <= 4; i++) {
-                const isRed = Math.random() < 0.5;
-                const cEl = document.getElementById(`xd-c${i}`);
-                if (isRed) {
-                    cEl.className = 'coin coin-red';
-                    cEl.innerText = 'Đỏ';
-                    redCount++;
-                } else {
-                    cEl.className = 'coin coin-white';
-                    cEl.innerText = 'Trắng';
-                }
-            }
+            const c1 = Math.floor(Math.random() * 2);
+            const c2 = Math.floor(Math.random() * 2);
+            const c3 = Math.floor(Math.random() * 2);
+            const c4 = Math.floor(Math.random() * 2);
 
+            updateCoinUI('xd-c1', c1);
+            updateCoinUI('xd-c2', c2);
+            updateCoinUI('xd-c3', c3);
+            updateCoinUI('xd-c4', c4);
+
+            const redCount = c1 + c2 + c3 + c4;
             const isChan = (redCount % 2 === 0);
-            const winChoice = isChan ? 'CHAN' : 'LE';
-            const detailText = `${redCount} Đỏ - ${4 - redCount} Trắng (${isChan ? 'CHẴN' : 'LẺ'})`;
+            const resStr = isChan ? 'CHAN' : 'LE';
 
-            if (selectedXdChoice === winChoice) {
-                gameBalance += amount;
-                res.style.color = '#10b981';
-                res.innerText = `Thắng +${amount.toLocaleString('vi-VN')} Đ (${detailText})`;
-                playSound('win');
-                showNotification('🪙', 'Xóc Đĩa thắng', `+${amount.toLocaleString('vi-VN')} Đ!`);
+            let msg = `${redCount} Đỏ - ${4 - redCount} Trắng (${isChan ? 'CHẴN' : 'LẺ'}) | `;
+            if (xdChoice === resStr) {
+                const win = bet * 2;
+                appData.gameBalance += win;
+                msg += `<span style="color: #10b981;">THẮNG +${formatVNĐ(win)}</span>`;
+                playSoundEffect('win');
+                showNotification("Thắng Xóc Đĩa!", `Kết quả ${isChan ? 'CHẴN' : 'LẺ'}!`, "🪙");
             } else {
-                gameBalance -= amount;
-                res.style.color = '#ef4444';
-                res.innerText = `Thua -${amount.toLocaleString('vi-VN')} Đ (${detailText})`;
-                playSound('lose');
-                showNotification('🪙', 'Xóc Đĩa thua', `-${amount.toLocaleString('vi-VN')} Đ`);
+                msg += `<span style="color: #f87171;">THUA -${formatVNĐ(bet)}</span>`;
+                playSoundEffect('lose');
             }
-            updateUI();
-        }, 900);
+
+            document.getElementById('xd-result').innerHTML = msg;
+            saveData();
+        }, 1200);
     }
 
-    /* GAME 5: BACCARAT (MỚI) */
-    let selectedBacChoice = null;
+    function updateCoinUI(id, isRed) {
+        const el = document.getElementById(id);
+        if (isRed) {
+            el.className = 'coin coin-red';
+            el.innerText = 'Đỏ';
+        } else {
+            el.className = 'coin coin-white';
+            el.innerText = 'Trắng';
+        }
+    }
 
+    // ================= BACCARAT LOGIC =================
     function selectBacChoice(choice) {
-        selectedBacChoice = choice;
-        document.querySelectorAll('#view-game-baccarat .btn-bet').forEach(b => b.classList.remove('active'));
-        if (choice === 'PLAYER') document.querySelectorAll('#view-game-baccarat .btn-bet')[0].classList.add('active');
-        if (choice === 'TIE') document.querySelectorAll('#view-game-baccarat .btn-bet')[1].classList.add('active');
-        if (choice === 'BANKER') document.querySelectorAll('#view-game-baccarat .btn-bet')[2].classList.add('active');
+        playSoundEffect('click');
+        bacChoice = choice;
+        document.getElementById('btn-bac-player').classList.toggle('active', choice === 'PLAYER');
+        document.getElementById('btn-bac-tie').classList.toggle('active', choice === 'TIE');
+        document.getElementById('btn-bac-banker').classList.toggle('active', choice === 'BANKER');
     }
 
     function playBaccarat() {
-        const amount = parseInt(document.getElementById('bac-bet-input').value);
-        if (!selectedBacChoice) return alert('Vui lòng đặt cửa cược!');
-        if (isNaN(amount) || amount <= 0) return alert('Số tiền cược không hợp lệ!');
-        if (amount > gameBalance) return alert('Số dư game không đủ!');
+        playSoundEffect('click');
+        if (!bacChoice) {
+            showNotification("Cảnh báo", "Vui lòng cửa đặt Baccarat!", "⚠️");
+            return;
+        }
 
-        applyCooldown('btn-play-bac', 1800);
+        const bet = parseInt(document.getElementById('bac-bet-input').value);
+        if (isNaN(bet) || bet <= 0 || bet > appData.gameBalance) {
+            showNotification("Lỗi", "Số tiền cược không hợp lệ!", "❌");
+            return;
+        }
 
-        const pCard = document.getElementById('bac-p-card');
-        const bCard = document.getElementById('bac-b-card');
-        const res = document.getElementById('bac-result');
+        appData.gameBalance -= bet;
+        saveData();
 
-        pCard.innerText = '?'; bCard.innerText = '?';
-        res.innerText = 'Đang chia bài...';
-        let timer = setInterval(() => playSound('dice'), 90);
+        document.getElementById('btn-play-bac').disabled = true;
+        playSoundEffect('card');
 
         setTimeout(() => {
-            clearInterval(timer);
+            document.getElementById('btn-play-bac').disabled = false;
 
-            const pScore = Math.floor(Math.random() * 10);
-            const bScore = Math.floor(Math.random() * 10);
+            const pPoint = Math.floor(Math.random() * 10);
+            const bPoint = Math.floor(Math.random() * 10);
 
-            pCard.innerText = pScore + ' nút';
-            bCard.innerText = bScore + ' nút';
+            document.getElementById('bac-p-card').innerText = `${pPoint} Nút`;
+            document.getElementById('bac-b-card').innerText = `${bPoint} Nút`;
 
-            let resultWin = '';
-            if (pScore > bScore) resultWin = 'PLAYER';
-            else if (bScore > pScore) resultWin = 'BANKER';
-            else resultWin = 'TIE';
+            let outcome = 'TIE';
+            if (pPoint > bPoint) outcome = 'PLAYER';
+            else if (bPoint > pPoint) outcome = 'BANKER';
 
-            if (selectedBacChoice === resultWin) {
-                let multiplier = 1;
-                if (resultWin === 'PLAYER') multiplier = 1;
-                else if (resultWin === 'BANKER') multiplier = 0.95;
-                else if (resultWin === 'TIE') multiplier = 8;
+            let msg = `Player (${pPoint}) vs Banker (${bPoint}) | `;
+            if (bacChoice === outcome) {
+                let rate = 2;
+                if (outcome === 'BANKER') rate = 1.95;
+                if (outcome === 'TIE') rate = 8;
 
-                const winAmount = Math.floor(amount * multiplier);
-                gameBalance += winAmount;
-                res.style.color = '#10b981';
-                res.innerText = `Thắng +${winAmount.toLocaleString('vi-VN')} Đ! (P: ${pScore} - B: ${bScore})`;
-                playSound('win');
-                showNotification('🎴', 'Baccarat Thắng', `+${winAmount.toLocaleString('vi-VN')} Đ!`);
+                const win = Math.floor(bet * rate);
+                appData.gameBalance += win;
+                msg += `<span style="color: #10b981;">THẮNG +${formatVNĐ(win)}</span>`;
+                playSoundEffect('win');
+                showNotification("Thắng Baccarat!", `Kết quả: ${outcome}!`, "🎴");
             } else {
-                gameBalance -= amount;
-                res.style.color = '#ef4444';
-                res.innerText = `Thua -${amount.toLocaleString('vi-VN')} Đ! (P: ${pScore} - B: ${bScore})`;
-                playSound('lose');
-                showNotification('🎴', 'Baccarat Thua', `-${amount.toLocaleString('vi-VN')} Đ`);
+                msg += `<span style="color: #f87171;">THUA -${formatVNĐ(bet)}</span>`;
+                playSoundEffect('lose');
             }
-            updateUI();
-        }, 900);
+
+            document.getElementById('bac-result').innerHTML = msg;
+            saveData();
+        }, 1000);
     }
 
-    /* 5. RÚT TIỀN TỪ GAME VỀ NGÂN HÀNG */
-    function withdrawGame(bankSelectId, accInputId, withdrawAmountId, btnId) {
-        const bankName = document.getElementById(bankSelectId).value;
-        const accNum = document.getElementById(accInputId).value.trim();
-        const amount = parseInt(document.getElementById(withdrawAmountId).value);
+    // ================= RỒNG HỔ LOGIC =================
+    function selectRhChoice(choice) {
+        playSoundEffect('click');
+        rhChoice = choice;
+        document.getElementById('btn-rh-dragon').classList.toggle('active', choice === 'DRAGON');
+        document.getElementById('btn-rh-tie').classList.toggle('active', choice === 'TIE');
+        document.getElementById('btn-rh-tiger').classList.toggle('active', choice === 'TIGER');
+    }
 
-        if (!bankName) return alert('Vui lòng chọn ngân hàng!');
-        if (!accNum) return alert('Vui lòng nhập số tài khoản!');
-        if (isNaN(amount) || amount <= 0) return alert('Số tiền rút không hợp lệ!');
-        if (amount > gameBalance) return alert('Số dư game không đủ!');
-
-        applyCooldown(btnId, 1500);
-
-        if (!bankInfo) {
-            bankInfo = { name: bankName, accountNumber: accNum };
-            localStorage.setItem('app_bank_info', JSON.stringify(bankInfo));
+    function playRongHo() {
+        playSoundEffect('click');
+        if (!rhChoice) {
+            showNotification("Cảnh báo", "Vui lòng chọn cửa Rồng, Hổ hoặc Hòa!", "⚠️");
+            return;
         }
 
-        gameBalance -= amount;
-
-        if (bankInfo && bankInfo.name === bankName && bankInfo.accountNumber === accNum) {
-            bankBalance += amount;
-            historyData.push({
-                title: `Rút từ Game về ${bankName}`,
-                amount: `+${amount.toLocaleString('vi-VN')} Đ`,
-                color: '#10b981'
-            });
+        const bet = parseInt(document.getElementById('rh-bet-input').value);
+        if (isNaN(bet) || bet <= 0 || bet > appData.gameBalance) {
+            showNotification("Lỗi", "Số tiền cược không hợp lệ!", "❌");
+            return;
         }
 
-        document.getElementById(withdrawAmountId).value = '';
-        updateUI();
-        showNotification('💰', 'Rút tiền thành công', `Đã rút ${amount.toLocaleString('vi-VN')} Đ về ${bankName} (${accNum})`);
+        appData.gameBalance -= bet;
+        saveData();
+
+        document.getElementById('btn-play-rh').disabled = true;
+        playSoundEffect('card');
+
+        setTimeout(() => {
+            document.getElementById('btn-play-rh').disabled = false;
+
+            const cards = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+            const dVal = Math.floor(Math.random() * 13) + 1;
+            const tVal = Math.floor(Math.random() * 13) + 1;
+
+            document.getElementById('rh-dragon-card').innerText = cards[dVal - 1];
+            document.getElementById('rh-tiger-card').innerText = cards[tVal - 1];
+
+            let outcome = 'TIE';
+            if (dVal > tVal) outcome = 'DRAGON';
+            else if (tVal > dVal) outcome = 'TIGER';
+
+            let msg = `Rồng (${cards[dVal - 1]}) vs Hổ (${cards[tVal - 1]}) | `;
+            if (rhChoice === outcome) {
+                const rate = outcome === 'TIE' ? 8 : 2;
+                const win = bet * rate;
+                appData.gameBalance += win;
+                msg += `<span style="color: #10b981;">THẮNG +${formatVNĐ(win)}</span>`;
+                playSoundEffect('win');
+                showNotification("Thắng Rồng Hổ!", `Kết quả: ${outcome}!`, "🐉");
+            } else {
+                msg += `<span style="color: #f87171;">THUA -${formatVNĐ(bet)}</span>`;
+                playSoundEffect('lose');
+            }
+
+            document.getElementById('rh-result').innerHTML = msg;
+            saveData();
+        }, 1000);
     }
 
-    /* 6. QUẢN LÝ APP NGÂN HÀNG & CHUYỂN TIỀN */
-    function createBankAccount() {
-        applyCooldown('btn-create-bank', 1500);
-        const bankName = document.getElementById('select-bank-name').value;
-        if (!bankName) return alert("Vui lòng chọn một ngân hàng!");
-        
-        const randomSTK = Math.floor(100000000 + Math.random() * 900000000).toString();
-        bankInfo = { name: bankName, accountNumber: randomSTK };
-        localStorage.setItem('app_bank_info', JSON.stringify(bankInfo));
-        updateUI();
-        showNotification('🏦', 'Tạo tài khoản', `Mở tài khoản thành công tại ${bankName}`);
-    }
-
-    function resetBankAccount() {
-        if (confirm("Bạn muốn đổi sang ngân hàng khác?")) {
-            bankInfo = null;
-            localStorage.removeItem('app_bank_info');
-            updateUI();
-            showNotification('🏦', 'Đổi ngân hàng', 'Đã hủy liên kết NH cũ, chọn NH mới nào!');
+    // ================= LUCKY WHEEL LOGIC =================
+    function playLuckyWheel() {
+        playSoundEffect('click');
+        const bet = parseInt(document.getElementById('wheel-bet-input').value);
+        if (isNaN(bet) || bet <= 0 || bet > appData.gameBalance) {
+            showNotification("Lỗi", "Số tiền cược không hợp lệ!", "❌");
+            return;
         }
+
+        appData.gameBalance -= bet;
+        saveData();
+
+        const box = document.getElementById('wheel-box');
+        const btn = document.getElementById('btn-play-wheel');
+
+        box.classList.add('spin-anim');
+        btn.disabled = true;
+
+        const spinInterval = setInterval(() => {
+            playSoundEffect('spin');
+        }, 120);
+
+        setTimeout(() => {
+            clearInterval(spinInterval);
+            box.classList.remove('spin-anim');
+            btn.disabled = false;
+
+            const multipliers = [0, 0.5, 1, 1.5, 2, 5, 10];
+            const resultMult = multipliers[Math.floor(Math.random() * multipliers.length)];
+
+            box.innerText = `${resultMult}x`;
+
+            const win = Math.floor(bet * resultMult);
+            let msg = `Quay trúng ô ${resultMult}x | `;
+
+            if (win > 0) {
+                appData.gameBalance += win;
+                msg += `<span style="color: #10b981;">Nhận +${formatVNĐ(win)}</span>`;
+                playSoundEffect('win');
+                if (resultMult >= 2) {
+                    showNotification("Vòng Quay May Mắn", `Chúc mừng trúng ô ${resultMult}x!`, "🎡");
+                }
+            } else {
+                msg += `<span style="color: #f87171;">Mất cược -${formatVNĐ(bet)}</span>`;
+                playSoundEffect('lose');
+            }
+
+            document.getElementById('wheel-result').innerHTML = msg;
+            saveData();
+        }, 1500);
     }
-
-    function showBankTab(tabName) {
-        document.getElementById('bank-tab-deposit').style.display = tabName === 'deposit' ? 'block' : 'none';
-        document.getElementById('bank-tab-savings').style.display = tabName === 'savings' ? 'block' : 'none';
-        document.getElementById('bank-tab-qr').style.display = tabName === 'qr' ? 'block' : 'none';
-    }
-
-    function depositToGame() {
-        const amount = parseInt(document.getElementById('bank-deposit-input').value);
-        if (isNaN(amount) || amount <= 0) return alert('Số tiền nạp không hợp lệ!');
-        if (amount > bankBalance) return alert('Số dư ngân hàng không đủ!');
-
-        applyCooldown('btn-deposit-game', 1500);
-
-        bankBalance -= amount;
-        gameBalance += amount;
-
-        historyData.push({
-            title: `Nạp tiền vào Game`,
-            amount: `-${amount.toLocaleString('vi-VN')} Đ`,
-            color: '#ef4444'
-        });
-
-        document.getElementById('bank-deposit-input').value = '';
-        updateUI();
-        showNotification('🏦', 'Giao dịch thành công', `Đã chuyển ${amount.toLocaleString('vi-VN')} Đ sang Ví Game`);
-    }
-
-    updateUI();
 </script>
+
 </body>
 </html>
